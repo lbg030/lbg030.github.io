@@ -26,7 +26,7 @@ const authors = (list) =>
   esc(list).replace(me, (_, star) => `<strong class="me">Byeonggwon Lee${star}</strong>`);
 
 const nav = (current) =>
-  `<a class="skip-link" href="#main">Skip to content</a><header class="topbar"><div class="wrap topbar-inner"><a class="wordmark" href="index.html">Byeong Gwon Lee</a><nav aria-label="Primary"><ul>${[
+  `<a class="skip-link" href="#main">Skip to content</a><header class="topbar"><div class="wrap topbar-inner"><a class="wordmark" href="index.html">Byeonggwon Lee</a><nav aria-label="Primary"><ul>${[
     ["Publications", "publications.html"],
     ["Projects", "projects.html"],
     ["About", "about.html"],

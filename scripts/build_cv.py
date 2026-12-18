@@ -53,7 +53,7 @@ def publication(item):
     parts = [p(item['title'], 'title')]
     if item.get('authors'):
         parts.append(p(item['authors'], 'small'))
-    parts.append(p(f"{item['venue']} | {item['status']} | {item['role']}", 'body'))
+    parts.append(p(item.get('venueFull') or item['venue'], 'body'))
     paper = [href(label, url) for label, url in item['links'] if label in ['Paper', 'arXiv']]
     if paper:
         parts.append(Paragraph(' / '.join(paper), styles['small']))
@@ -62,7 +62,7 @@ def publication(item):
 profile = data['profile']
 story += [p(profile['name'], 'name'), p(profile['role'], 'role')]
 story.append(Paragraph(' | '.join([href(profile['email'], 'mailto:'+profile['email']),href('Portfolio','https://lbg030.github.io/'),href('GitHub','https://github.com/lbg030')]), styles['small']))
-story += [p('lbg030@dgu.ac.kr | [removed]', 'small'), p(profile['fields'], 'body')]
+story += [p(profile['fields'], 'body')]
 section('Experience')
 for e in data['experience']:
     record(e['organization'], e['date'], [e['role']] + ([e['description']] if e.get('description') else []))
@@ -72,16 +72,15 @@ for i, e in enumerate(data['education']):
     if e.get('description'):
         details.extend([e['description'],e['thesis']])
     record(e['organization'],e['date'],details)
-section('Publications - Published / Accepted')
+section('Publications')
 for item in data['publications']:
-    if item['status'] == 'Published':
+    if item['status'] != 'Under Review':
         publication(item)
-
-story.append(PageBreak())
-section('Manuscripts - Under Review')
-story.append(p('The following manuscripts are under review and have not been accepted for publication.', 'small'))
-for item in data['publications']:
-    if item['status'] == 'Under Review':
+under_review = [item for item in data['publications'] if item['status'] == 'Under Review']
+if under_review:
+    section('Manuscripts - Under Review')
+    story.append(p('The following manuscripts are under review and have not been accepted for publication.', 'small'))
+    for item in under_review:
         publication(item)
 section('Research projects')
 for item in data['projects']:
@@ -89,7 +88,7 @@ for item in data['projects']:
 section('Patents & professional service')
 story += [p('System and Method for 3D Modeling Using Online Multi-view Stereo', 'title'),
           p('Korean patent application and PCT international patent application. Principal inventor.'),
-          p('IEEE Access - Peer Reviewer | Nov. 2025 - Present')]
+          p('Reviewer: ' + ', '.join(['Pattern Recognition (Elsevier)', 'Displays (Elsevier)']))]
 section('Awards & recognition')
 story += [p('Dongguk University graduate school fair - Outstanding Research Award, 2025.'),
           p('Research featured in the Dongguk University graduate school newsletter, 2025.'),

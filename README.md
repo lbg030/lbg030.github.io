@@ -1,4 +1,4 @@
-# Byeong Gwon Lee — Research portfolio
+# Byeonggwon Lee — Research portfolio
 
 Static, accessible research portfolio for GitHub Pages. No framework, package
 installation, or build service is required to serve the committed HTML.

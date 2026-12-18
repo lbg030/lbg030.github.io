@@ -1,6 +1,6 @@
 // Public website content. Update this file, then run `node scripts/build.mjs`.
 export const profile = {
-  name: "Byeong Gwon Lee",
+  name: "Byeonggwon Lee",
   koreanName: "이병권",
   role: "3D Vision Researcher",
   affiliation: "Korea Electronics Technology Institute (KETI)",
@@ -85,7 +85,6 @@ export const publications = [
     title: "Online 3D Gaussian Splatting Modeling with Novel View Selection",
     venue: "IJCAI 2025",
     year: "2025",
-    badge: "Oral",
     status: "Published",
     role: "First Author",
     authors: "Byeonggwon Lee, Junkyu Park, Khang Truong Giang, Soohwan Song",

@@ -14,7 +14,7 @@ if (video) {
     document.querySelector("#demo-title").textContent = demo[0];
     document.querySelector("#demo-message").textContent =
       "Use the video controls to play, pause, or view full screen.";
-    document.title = `${demo[0]} — Byeong Gwon Lee`;
+    document.title = `${demo[0]} — Byeonggwon Lee`;
     video.src = demo[1];
     video.hidden = false;
     video.setAttribute("aria-label", demo[0]);
