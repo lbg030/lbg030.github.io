@@ -17,38 +17,39 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="navigation" aria-label="Primary navigation">
-<div class="nav-inner">
-<a class="brand" href="index.html" aria-label="Byeong Gwon Lee — Home">
-<span class="brand-mark" aria-hidden="true">bgl<span>.</span>
-</span>
-<span>Byeong Gwon Lee</span>
-</a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true">+</span>
-</button>
-<div id="nav-links" class="nav-links">
-<a href="index.html">Research</a>
-<a href="projects.html">Projects</a>
+<header class="topbar">
+<div class="wrap topbar-inner">
+<a class="wordmark" href="index.html">Byeong Gwon Lee</a>
+<nav aria-label="Primary">
+<ul>
+<li>
 <a href="publications.html">Publications</a>
+</li>
+<li>
+<a href="projects.html">Projects</a>
+</li>
+<li>
 <a href="about.html">About</a>
-<a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span>
-</a>
-</div>
-</div>
+</li>
+<li>
+<a href="cv/cv.pdf">CV</a>
+</li>
+</ul>
 </nav>
-<main id="main">
-<header class="page-hero">
-<p class="eyebrow">RESEARCH IN MOTION</p>
-<h1>Reconstruction, frame by frame.</h1>
-<p>Video demonstrations accompanying published work.</p>
-</header>
-<section class="demo-panel">
-<h2 id="demo-title">Choose a research demo</h2>
-<p id="demo-message">Select a video to view the reconstruction results.</p>
-<div class="text-links">
-<a href="demo.html?v=mvsgs">MVS-GS</a>
-<a href="demo.html?v=ijcai">IJCAI 2025</a>
 </div>
+</header>
+<main id="main" class="wrap">
+<header class="page-title">
+<h1>Research demos</h1>
+<p>Videos accompanying published work.</p>
+</header>
+<section class="demo-panel" aria-labelledby="demo-title">
+<h2 id="demo-title">Choose a demo</h2>
+<p id="demo-message">Select a video to view the reconstruction results.</p>
+<p class="pills">
+<a class="pill" href="demo.html?v=mvsgs">MVS-GS</a>
+<a class="pill" href="demo.html?v=ijcai">IJCAI 2025</a>
+</p>
 <video id="demo-video" controls playsinline preload="metadata" hidden>
 </video>
 <noscript>
@@ -56,46 +57,20 @@
 <a href="assets/demo_video/demo_video_mvsgs.mp4">Open MVS-GS video</a> · <a href="assets/demo_video/demo_video_ijcai.mp4">Open IJCAI video</a>
 </p>
 </noscript>
-<div class="demo-overviews">
-<article>
-<h3>IJCAI 2025 — Visual overview</h3>
-<p id="overview-ijcai">The video shows rendered depth, rendered images, and a 3D Gaussian map, followed by side-by-side views labelled “Ours” and “MVS-GS”. Examples include building exteriors and indoor scenes, with camera markers illustrating novel-view selection.</p>
-</article>
-<article>
-<h3>MVS-GS — Visual overview</h3>
-<p id="overview-mvsgs">The video introduces an RGB-to-3D mapping pipeline: camera-pose estimation, multi-view stereo depth estimation, depth refinement, and Gaussian mapping. It then shows reconstructed aerial building scenes and side-by-side rendering comparisons labelled “Ours” and “Photo-SLAM”.</p>
-</article>
-</div>
+<h3>IJCAI 2025</h3>
+<p id="overview-ijcai">Rendered depth, rendered images, and a 3D Gaussian map, followed by side-by-side views labelled “Ours” and “MVS-GS” on building exteriors and indoor scenes, with camera markers illustrating novel-view selection.</p>
+<h3>MVS-GS</h3>
+<p id="overview-mvsgs">An RGB-to-3D mapping pipeline: camera-pose estimation, multi-view stereo depth, depth refinement, and Gaussian mapping, then reconstructed aerial building scenes compared with Photo-SLAM.</p>
 <p>
 <a href="publications.html">← Back to publications</a>
 </p>
 </section>
-<section class="contact" id="contact">
-<div>
-<p class="eyebrow">LET’S CONNECT</p>
-<h2>Better geometry.<br>New perspectives.</h2>
-<p>For research discussions and collaborations in 3D vision.</p>
-</div>
-<div class="contact-details">
-<a class="email" href="mailto:lee971009@naver.com">lee971009@naver.com <span aria-hidden="true">↗</span>
-</a>
-<div class="text-links">
-<a href="cv/cv.pdf">CV (PDF)<span aria-hidden="true"> ↗</span>
-</a>
-<a href="https://scholar.google.co.kr/citations?user=VLyJXToAAAAJ&amp;hl=en">Google Scholar<span aria-hidden="true"> ↗</span>
-</a>
-<a href="https://github.com/lbg030">GitHub<span aria-hidden="true"> ↗</span>
-</a>
-<a href="https://www.linkedin.com/in/byeonggwon-lee-3a2b5133b/">LinkedIn<span aria-hidden="true"> ↗</span>
-</a>
-</div>
-</div>
-</section>
 </main>
 <footer class="footer">
+<div class="wrap">
 <span>© 2026 Byeong Gwon Lee</span>
-<span>3D vision. Grounded in geometry.</span>
-<a href="#main">Back to top ↑</a>
+<a href="#main">Back to top</a>
+</div>
 </footer>
 </body>
 </html>

@@ -1,11 +1,18 @@
 // Public website content. Update this file, then run `node scripts/build.mjs`.
 export const profile = {
   name: "Byeong Gwon Lee",
-  role: "3D Computer Vision Researcher",
-  fields: "3D Reconstruction · Gaussian Splatting · SLAM · Multi-View Stereo",
+  koreanName: "이병권",
+  role: "3D Vision Researcher",
+  affiliation: "Korea Electronics Technology Institute (KETI)",
+  fields:
+    "3D Reconstruction · 3D Gaussian Splatting · Multi-View Stereo · Depth Estimation · SLAM",
+  bio: [
+    "I am a researcher at the Korea Electronics Technology Institute (KETI), building 3D representations of the physical world for <strong>Digital Twins</strong> and <strong>Physical AI</strong>.",
+    "My research turns images into geometry: online 3D Gaussian Splatting, multi-view stereo, monocular depth priors, and SLAM. I received my M.S. in Computer Science and Artificial Intelligence from Dongguk University, advised by Prof. Soohwan Song.",
+  ],
   email: "lee971009@naver.com",
   links: [
-    ["CV (PDF)", "cv/cv.pdf"],
+    ["CV", "cv/cv.pdf"],
     [
       "Google Scholar",
       "https://scholar.google.co.kr/citations?user=VLyJXToAAAAJ&hl=en",
@@ -14,6 +21,27 @@ export const profile = {
     ["LinkedIn", "https://www.linkedin.com/in/byeonggwon-lee-3a2b5133b/"],
   ],
 };
+export const news = [
+  ["Sep 2026", "Joined KETI as a Researcher, working on Digital Twin and Physical AI."],
+  ["Aug 2026", "M2Depth preprint released on <a href=\"https://arxiv.org/abs/2608.20788\">arXiv</a>."],
+  ["Feb 2026", "Received my M.S. from Dongguk University."],
+  ["Nov 2025", "Stereo-GS published in <em>Electronics</em>."],
+  ["Aug 2025", "Presented online 3D Gaussian Splatting with novel view selection at IJCAI 2025, Montreal."],
+  ["2025", "MVS-GS published in <em>IEEE Access</em>."],
+];
+export const service = [
+  ["Reviewer", "IEEE Access · Pattern Recognition · IEEE CASE"],
+  [
+    "Patents",
+    "System and Method for 3D Modeling Using Online Multi-view Stereo — Korean and PCT international applications (principal inventor)",
+  ],
+];
+export const skills = [
+  ["Geometry", "SLAM, Multi-View Stereo, Gaussian Splatting, bundle adjustment, COLMAP, OpenMVS"],
+  ["Learning", "Python, PyTorch, C/C++, CUDA"],
+  ["Vision", "Depth estimation, detection, segmentation, few-shot learning"],
+  ["Infrastructure", "Linux, Git, Docker, Kubernetes"],
+];
 export const experience = [
   { organization: "KETI", role: "Researcher", date: "Sep. 2026 – Present" },
   {
@@ -55,20 +83,24 @@ export const publications = [
     title: "Online 3D Gaussian Splatting Modeling with Novel View Selection",
     venue: "IJCAI 2025",
     year: "2025",
+    badge: "Oral",
     status: "Published",
     role: "First Author",
     authors: "Byeonggwon Lee, Junkyu Park, Khang Truong Giang, Soohwan Song",
+    venueFull: "International Joint Conference on Artificial Intelligence (IJCAI), 2025",
     image: "ijcai-thumbnail.png",
     summary:
       "Selecting informative views to improve the completeness of online 3D Gaussian Splatting models.",
     links: [
-      ["Paper", "https://arxiv.org/abs/2508.14014"],
+      ["Paper", "https://doi.org/10.24963/ijcai.2025/148"],
+      ["arXiv", "https://arxiv.org/abs/2508.14014"],
+      ["Code", "https://github.com/lbg030/MVS-GS"],
       ["Poster", "poster/IJCAI2025_Poster_v2.pdf"],
       [
-        "Presentation",
+        "Slides",
         "https://github.com/lbg030/lbg030.github.io/releases/download/Final/Montreal_Presentation_V4.pptx",
       ],
-      ["Demo video", "demo.html?v=ijcai"],
+      ["Video", "demo.html?v=ijcai"],
     ],
   },
   {
@@ -81,15 +113,18 @@ export const publications = [
     role: "First Author",
     authors:
       "Byeonggwon Lee, Junkyu Park, Khang Truong Giang, Sungho Jo, Soohwan Song",
+    venueFull: "IEEE Access, 2025",
     image: "mvs-gs-thumbnail.png",
     summary:
       "Bringing dense multi-view geometry into online Gaussian Splatting for high-quality 3D mapping.",
     links: [
       [
         "Paper",
-        "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11050405",
+        "https://ieeexplore.ieee.org/document/11050405",
       ],
-      ["Demo video", "demo.html?v=mvsgs"],
+      ["arXiv", "https://arxiv.org/abs/2412.19130"],
+      ["Code", "https://github.com/lbg030/MVS-GS"],
+      ["Video", "demo.html?v=mvsgs"],
     ],
   },
   {
@@ -100,25 +135,35 @@ export const publications = [
     year: "2025",
     status: "Published",
     role: "Co-first Author",
-    authors: "Junkyu Park, Byeonggwon Lee, Sanggi Lee, Soohwan Song",
+    authors: "Junkyu Park*, Byeonggwon Lee*, Sanggi Lee, Soohwan Song",
+    venueFull: "Electronics (MDPI), 2025",
+    note: "* Equal contribution",
     image: "stereo-gs-thumbnail.png",
     summary:
       "Integrating stereo depth estimation into online Gaussian Splatting mapping.",
-    links: [["Paper", "https://www.mdpi.com/2079-9292/14/22/4436"]],
+    links: [
+      ["Paper", "https://www.mdpi.com/2079-9292/14/22/4436"],
+      ["Code", "https://github.com/lbg030/Stereo-GS"],
+    ],
   },
   {
     id: "m2depth",
     title:
       "M2Depth: Unifying Monocular Depth Foundation Priors with Multi-View Stereo",
-    venue: "IEEE Transactions on Multimedia (TMM)",
+    venue: "IEEE TMM",
+    venueFull: "Submitted to IEEE Transactions on Multimedia (TMM)",
     year: "2026",
+    image: "M2depth_thumbnail.png",
     status: "Under Review",
     role: "First Author",
     authors:
       "Byeonggwon Lee, Sanggi Lee, Siwoo Lee, Khang Truong Giang, Soohwan Song",
     summary:
       "Bidirectional refinement between monocular depth foundation priors and multi-view stereo, combining learned structure with multi-view geometry.",
-    links: [["arXiv", "https://arxiv.org/pdf/2608.20788"]],
+    links: [
+      ["arXiv", "https://arxiv.org/abs/2608.20788"],
+      ["Code (coming soon)", "https://github.com/lbg030/M2depth"],
+    ],
   },
   // Hidden from the public website and generated CV; uncomment to restore.
   // {
@@ -153,8 +198,8 @@ export const projects = [
     result:
       "Completed delivery to Mobility One and secured a follow-up project.",
     links: [
-      ["Related research", "publications.html#mvs-gs"],
-      ["Demo video", "demo.html?v=mvsgs"],
+      ["Related paper", "publications.html#mvs-gs"],
+      ["Video", "demo.html?v=mvsgs"],
     ],
   },
   {

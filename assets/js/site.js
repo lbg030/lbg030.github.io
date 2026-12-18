@@ -1,47 +1,4 @@
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector("#nav-links");
-toggle.hidden = false;
-const closeMenu = () => {
-  toggle.setAttribute("aria-expanded", "false");
-  nav.classList.remove("is-open");
-};
-toggle.addEventListener("click", () => {
-  const open = toggle.getAttribute("aria-expanded") !== "true";
-  toggle.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("is-open", open);
-});
-nav.addEventListener("click", (e) => {
-  if (e.target.closest("a")) closeMenu();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-    closeMenu();
-    toggle.focus();
-  }
-});
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".navigation")) closeMenu();
-});
-matchMedia("(min-width: 761px)").addEventListener("change", closeMenu);
-
-const viewport = document.querySelector("#scene-viewport");
-if (viewport) {
-  const observer = new IntersectionObserver(
-    async (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      try {
-        const { initReconstruction } = await import("./reconstruction.js");
-        await initReconstruction(viewport);
-      } catch {
-        viewport.dataset.state = "fallback";
-      }
-    },
-    { rootMargin: "120px" },
-  );
-  observer.observe(viewport);
-}
-
+// Demo page: pick the video named by ?v=.
 const video = document.querySelector("#demo-video");
 if (video) {
   const demos = {
@@ -65,6 +22,6 @@ if (video) {
   } else if (key) {
     document.querySelector("#demo-title").textContent = "Demo not found";
     document.querySelector("#demo-message").textContent =
-      "Choose one of the available research demos below.";
+      "Choose one of the available research demos.";
   }
 }

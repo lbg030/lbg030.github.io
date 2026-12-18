@@ -53,10 +53,6 @@ for (const [file, content] of Object.entries(html)) {
   for (const match of content.matchAll(/<img\b[^>]*>/g))
     assert(/alt="[^"]+"/.test(match[0]), `${file}: nonempty image alt`);
 }
-assert(html["index.html"].includes('aria-describedby="scene-description"'));
-assert(
-  html["index.html"].includes('id="scene-description" class="visually-hidden"'),
-);
 assert.deepEqual(
   experience.slice(0, 3).map((e) => [e.organization, e.role, e.date]),
   [
