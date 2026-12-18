@@ -30,7 +30,7 @@ for (const [file, content] of Object.entries(html)) {
     previousHeading = level;
   }
   assert(
-    !/M\.S\. Research Student|M2SLAM|M²(?:<br\s*\/?>|\s)*SLAM|T-RO|\bTRO\b|Transactions on Robotics|\/Users\/|Submission no\.|CONFIDENTIAL|TCSVT/i.test(
+    !/M\.S\. Research Student|M2SLAM|M²(?:<br\s*\/?>|\s)*SLAM|T-RO|\bTRO\b|Transactions on Robotics|\/Users\/|Submission no\.|CONFIDENTIAL|TCSVT|headshot/i.test(
       content,
     ),
     `${file}: stale or private content`,
@@ -63,14 +63,10 @@ assert.deepEqual(
 );
 assert.equal(education[0].date, "Mar. 2024 – Feb. 2026");
 assert.equal(education[0].description, "Advisor: Prof. Soohwan Song");
-for (const id of ["m2depth"]) {
-  const p = publications.find((p) => p.id === id);
-  assert.equal(p.status, "Under Review");
+{
+  const p = publications.find((p) => p.id === "m2depth");
+  assert.equal(p.status, "Accepted");
   assert.equal(p.role, "First Author");
-  assert(
-    html["publications.html"].indexOf(`id="${id}"`) >
-      html["publications.html"].indexOf('id="under-review"'),
-  );
 }
 // assert.equal(publications.find((p) => p.id === "m2slam").links.length, 0);
 console.log(

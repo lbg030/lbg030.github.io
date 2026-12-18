@@ -53,15 +53,15 @@ function publication(p) {
 const sectionTitle = (id, title, more = "") =>
   `<div class="section-head"><h2 id="${id}-title">${title}</h2>${more}</div>`;
 
-const published = publications.filter((p) => p.status === "Published");
+const published = publications.filter((p) => p.status !== "Under Review");
 const underReview = publications.filter((p) => p.status === "Under Review");
 
-const intro = `<section class="intro" aria-labelledby="name"><img class="headshot" src="assets/img/headshot.webp" alt="Portrait of Byeong Gwon Lee" width="400" height="534"><div class="intro-text"><h1 id="name">${profile.name} <span lang="ko">${profile.koreanName}</span></h1><p class="role">${profile.role} · ${profile.affiliation}</p>${profile.bio.map((b) => `<p>${b}</p>`).join("")}<p class="fields">${profile.fields}</p><p class="contact-links"><a href="mailto:${profile.email}">Email</a>${profile.links.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join("")}</p></div></section>`;
+const intro = `<section class="intro" aria-labelledby="name"><div class="intro-text"><h1 id="name">${profile.name} <span lang="ko">${profile.koreanName}</span></h1><p class="role">${profile.role} · ${profile.affiliation}</p>${profile.bio.map((b) => `<p>${b}</p>`).join("")}<p class="fields">${profile.fields}</p><p class="contact-links"><a href="mailto:${profile.email}">Email</a>${profile.links.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join("")}</p></div></section>`;
 
 const newsSection = `<section aria-labelledby="news-title">${sectionTitle("news", "News")}<ul class="news">${news.map(([d, t]) => `<li><time>${d}</time><span>${t}</span></li>`).join("")}</ul></section>`;
 
 const pubSection = (all = false) =>
-  `<section aria-labelledby="publications-title" id="publications">${sectionTitle("publications", all ? "Published" : "Publications", all ? "" : '<a class="more" href="publications.html">All publications</a>')}${published.map(publication).join("")}${all ? `<h3 class="group" id="under-review">Under review</h3><p class="group-note">Manuscripts below have not been accepted for publication.</p>` : ""}${underReview.map(publication).join("")}</section>`;
+  `<section aria-labelledby="publications-title" id="publications">${sectionTitle("publications", all ? "Published" : "Publications", all ? "" : '<a class="more" href="publications.html">All publications</a>')}${published.map(publication).join("")}${all && underReview.length ? `<h3 class="group" id="under-review">Under review</h3><p class="group-note">Manuscripts below have not been accepted for publication.</p>` : ""}${underReview.map(publication).join("")}</section>`;
 
 const projectRow = (p, detail = false) =>
   `<article class="project" id="${p.id}"><a class="pub-fig" href="assets/img/${p.image}" aria-label="Full figure: ${esc(p.fullTitle)}"><img src="${webp(p.image)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></a><div class="pub-body"><p class="pub-venue"><span class="venue">${esc(p.organization)}</span><span class="date">${p.date}</span></p><h3>${esc(p.fullTitle)}</h3><p class="pub-meta">${esc(p.tags)}</p>${detail ? `<dl class="case">${["problem", "approach", "contribution", "result"].map((k) => `<div><dt>${k}</dt><dd>${esc(p[k])}</dd></div>`).join("")}</dl>` : `<p class="pub-summary">${esc(p.contribution)}</p>`}${p.links.length ? `<p class="pills">${p.links.map(pill).join("")}</p>` : ""}</div></article>`;

@@ -19,10 +19,12 @@ export const profile = {
     ],
     ["GitHub", "https://github.com/lbg030"],
     ["LinkedIn", "https://www.linkedin.com/in/byeonggwon-lee-3a2b5133b/"],
+    ["ORCID", "https://orcid.org/0009-0006-7065-4263"],
   ],
 };
 export const news = [
   ["Sep 2026", "Joined KETI as a Researcher, working on Digital Twin and Physical AI."],
+  ["2026", "M2Depth accepted to <em>IEEE Transactions on Multimedia</em>."],
   ["Aug 2026", "M2Depth preprint released on <a href=\"https://arxiv.org/abs/2608.20788\">arXiv</a>."],
   ["Feb 2026", "Received my M.S. from Dongguk University."],
   ["Nov 2025", "Stereo-GS published in <em>Electronics</em>."],
@@ -30,7 +32,7 @@ export const news = [
   ["2025", "MVS-GS published in <em>IEEE Access</em>."],
 ];
 export const service = [
-  ["Reviewer", "IEEE Access · Pattern Recognition · IEEE CASE"],
+  ["Reviewer", "Pattern Recognition (Elsevier) · Displays (Elsevier)"],
   [
     "Patents",
     "System and Method for 3D Modeling Using Online Multi-view Stereo — Korean and PCT international applications (principal inventor)",
@@ -120,7 +122,7 @@ export const publications = [
     links: [
       [
         "Paper",
-        "https://ieeexplore.ieee.org/document/11050405",
+        "https://doi.org/10.1109/ACCESS.2025.3583156",
       ],
       ["arXiv", "https://arxiv.org/abs/2412.19130"],
       ["Code", "https://github.com/lbg030/MVS-GS"],
@@ -151,10 +153,11 @@ export const publications = [
     title:
       "M2Depth: Unifying Monocular Depth Foundation Priors with Multi-View Stereo",
     venue: "IEEE TMM",
-    venueFull: "Submitted to IEEE Transactions on Multimedia (TMM)",
-    year: "2026",
+    venueFull: "IEEE Transactions on Multimedia (TMM), accepted, to appear",
+    badge: "To appear",
+    year: "", // set to the publication year once the DOI is issued
     image: "M2depth_thumbnail.png",
-    status: "Under Review",
+    status: "Accepted",
     role: "First Author",
     authors:
       "Byeonggwon Lee, Sanggi Lee, Siwoo Lee, Khang Truong Giang, Soohwan Song",
